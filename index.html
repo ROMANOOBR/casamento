@@ -174,10 +174,16 @@ textarea{min-height:92px;resize:vertical}
 .out .btns{justify-content:flex-start}
 
 /* infos */
-.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 36px;margin-top:34px;text-align:left}
-.info div{border-top:1px solid var(--terra);padding-top:16px}
-.info h3{font:400 21px Cinzel,serif;letter-spacing:.04em;color:var(--ink);margin-bottom:8px}
-.info p{color:var(--soft)}
+.notice{display:flex;gap:18px;align-items:center;text-align:left;margin:28px auto 0;max-width:860px;padding:22px 26px;border-radius:24px;background:linear-gradient(140deg,rgba(204,112,72,.14),rgba(204,112,72,.05));border:1px solid color-mix(in srgb,var(--terra) 35%,transparent)}
+.notice p{margin:0;color:var(--ink)}
+.notice b{font-weight:600;color:var(--terra)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;text-align:left}
+.rule{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:24px;padding:20px 22px;box-shadow:0 18px 40px -30px rgba(110,50,20,.35)}
+.rule p{margin:0;color:var(--ink);line-height:1.5}
+.rule b{font-weight:600}
+.ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--terra);background:color-mix(in srgb,var(--terra) 9%,transparent);border:1px solid color-mix(in srgb,var(--terra) 28%,transparent)}
+.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.stay{margin-top:26px;color:var(--soft)}
 
 footer{background:var(--band);color:var(--band-ink);text-align:center;overflow:hidden}
 footer .curve{top:-1px;bottom:auto;transform:scaleY(-1)}
@@ -194,7 +200,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
 .steps{margin:0;padding-left:20px;color:var(--soft)}
 .x{justify-self:end;background:none;border:0;color:var(--soft);font:500 15px Montserrat,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
 
-@media(max-width:900px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}.prog{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.prog{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){
  nav .side{display:none}
  nav .in{display:flex;justify-content:space-between}
@@ -202,7 +208,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
  .std,.rsvp{grid-template-columns:minmax(0,1fr)}
  .hero .fl{width:150px}.hero .fl.br{bottom:60px}
  .rsvp .side-img{display:none}}
-@media(max-width:600px){.places,.two,.info{grid-template-columns:minmax(0,1fr)}.sched{gap:0 16px}.sched dt{font-size:26px}.names{font-size:clamp(32px,10vw,46px)}}
+@media(max-width:600px){.places,.two,.rules{grid-template-columns:minmax(0,1fr)}.notice{flex-direction:column;align-items:flex-start}.sched{gap:0 16px}.sched dt{font-size:26px}.names{font-size:clamp(32px,10vw,46px)}}
 @media(prefers-reduced-motion:no-preference){.hero .mono,.names,.date{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}.names{animation-delay:.15s}.date{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 /* soft modern corners */
 .cal,.place,.gift,form,dialog{border-radius:24px}
@@ -343,6 +349,7 @@ input,select,textarea{border-radius:14px}
       <div class="orn" style="justify-content:flex-start"><i></i><b></b><i></i></div>
       <h2>Confirme sua presença</h2>
       <p class="lede">Pedimos que confirme até 25 de agosto de 2027, para organizarmos tudo com carinho.</p>
+      <p class="lede"><b style="font-weight:600;color:var(--terra)">O convite é individual:</b> confirme apenas as pessoas que foram convidadas pelos noivos. Não é permitido levar acompanhantes.</p>
       <p class="lede">Ao enviar, sua confirmação vai direto para o nosso WhatsApp. Se mudar de ideia, é só mandar outra.</p>
       <img class="side-img" src="img/logo-terracota.png" alt="">
     </div>
@@ -359,9 +366,9 @@ input,select,textarea{border-radius:14px}
         </div>
       </div>
       <div class="two" id="r-qtd">
-        <div><label for="r-adultos">Adultos (com você)</label>
+        <div><label for="r-adultos">Adultos do seu convite</label>
           <select id="r-adultos"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-        <div><label for="r-criancas">Crianças</label>
+        <div><label for="r-criancas">Crianças do seu convite</label>
           <select id="r-criancas"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
       </div>
       <div id="r-restw">
@@ -388,13 +395,24 @@ input,select,textarea{border-radius:14px}
 <section class="band center" id="informacoes">
   <div class="wrap">
     <div class="orn"><i></i><b></b><i></i></div>
-    <h2>Informações úteis</h2>
-    <div class="info">
-      <div><h3>Traje</h3><p>Esporte fino. Venha elegante e confortável para celebrar com a gente até o fim da festa.</p></div>
-      <div><h3>Cores do dia</h3><p>Nossa paleta é terracota e bege. Pedimos só que evitem o branco, reservado para a noiva.</p></div>
-      <div><h3>Hospedagem</h3><p>Para quem vem de fora de Manaus, vamos indicar opções de hotel próximas à festa.</p></div>
-      <div><h3>Crianças</h3><p>São muito bem-vindas! Informe quantas vêm na confirmação de presença.</p></div>
+    <h2>Querido convidado</h2>
+    <p class="lede">Ajude-nos a deixar esse dia ainda mais especial! Por gentileza:</p>
+    <div class="notice">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="1.5 2"/><path d="M8.5 10.2c.6-.9 2-.7 2 .4 0 1-1.6 2-2 2.3-.4-.3-2-1.3-2-2.3 0-1.1 1.4-1.3 2-.4z"/></svg></span>
+      <p><b>Convite individual.</b> Não é permitido levar acompanhantes: somente quem foi convidado pelos noivos poderá entrar.</p>
     </div>
+    <div class="rules">
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p><b>Seja pontual,</b> não se atrase.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M12 17.2c-.5-.4-2-1.3-2-2.3 0-1 1.3-1.2 2-.4.7-.8 2-.6 2 .4 0 1-1.5 1.9-2 2.3z"/></svg></span><p><b>Não convide</b> outras pessoas.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5l-1 4.5L18 20H6l4.5-12.5z"/><path d="M10.5 7.5h3"/><path d="M4 4l16 16"/></svg></span><p><b>Não use branco,</b> off white, bege, marfim etc.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 3.5V16H4z"/><path d="M12 13.3c-.6-.5-2.5-1.6-2.5-2.9 0-1.3 1.6-1.6 2.5-.5.9-1.1 2.5-.8 2.5.5 0 1.3-1.9 2.4-2.5 2.9z"/></svg></span><p><b>Não faça</b> comentários negativos.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="7" r="2.5"/><path d="M3.5 20v-3.5a4.5 4.5 0 0 1 9 0V20"/><path d="M11.5 14.2a4.5 4.5 0 0 1 9 2.3V20"/><path d="M8 15.5l3.5 1.5 3.5-1.5"/></svg></span><p><b>Não saia</b> sem se despedir dos noivos.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/><path d="M9.5 7.5h5l-.6 5h-3.8z"/><path d="M12 12.5V17M10 17h4"/></svg></span><p><b>Não haverá</b> bebidas alcoólicas.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l7 3.5-7 3.5z"/><path d="M20.5 8.5l-7 3.5 7 3.5z"/><rect x="10.5" y="10.3" width="3" height="3.4" rx="1"/></svg></span><p><b>Dress code:</b> esporte fino.</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6.5l1.8 3.6 2.2-1V20h8V9.1l2.2 1L20 6.5 15.5 4c-.6 1.3-1.9 2-3.5 2s-2.9-.7-3.5-2z"/><path d="M19 2.5v2M18 3.5h2M4.5 14v2M3.5 15h2"/></svg></span><p><b>Leve uma roupa</b> mais confortável para o lazer!</p></div>
+      <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M18.5 3v2.4M17.3 4.2h2.4"/></svg></span><p><b>Aproveite</b> bastante!</p></div>
+    </div>
+    <p class="stay">Vem de fora de Manaus? Vamos indicar opções de hotel próximas à festa.</p>
   </div>
 </section>
 
