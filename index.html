@@ -192,7 +192,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
     <img class="mono" src="img/logo-terracota.png" alt="Monograma de Cibele e Davide">
     <h1 class="names">Cibele <span>&amp;</span> Davide</h1>
     <div class="date">25 de setembro de 2027</div>
-    <div class="where">Sábado, às 16h</div>
+    <div class="where">Sábado, às 18h · Manaus</div>
     <div class="count" aria-live="polite">
       <div><strong id="cd-d">–</strong><span>dias</span></div>
       <div><strong id="cd-h">–</strong><span>horas</span></div>
@@ -228,31 +228,28 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
   <div class="wrap">
     <div class="orn"><i></i><b></b><i></i></div>
     <h2>Cerimônia e recepção</h2>
-    <p class="lede">Tudo acontece no mesmo lugar: é só chegar e ficar com a gente até o fim da festa.</p>
+    <p class="lede">A cerimônia será na igreja e, logo depois, seguimos todos juntos para a festa.</p>
     <div class="places">
       <article class="place">
         <div class="tag">Cerimônia</div>
-        <h3>Capela do Espaço Villa Terracota</h3>
-        <div class="time">16h00</div>
-        <p>Estrada da Serra, 1500, Cotia (SP). Chegue com 30 minutos de antecedência.</p>
-        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20da%20Serra%201500%20Cotia%20SP">Como chegar</a>
+        <h3>Igreja Universal</h3>
+        <div class="time">18h00</div>
+        <p>Manaus (AM). O bairro e o endereço completo da igreja serão divulgados aqui em breve. Chegue com 30 minutos de antecedência.</p>
       </article>
       <article class="place">
         <div class="tag">Recepção</div>
-        <h3>Salão do Espaço Villa Terracota</h3>
-        <div class="time">17h30</div>
-        <p>No mesmo endereço, a poucos passos da capela. Estacionamento gratuito no local.</p>
-        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20da%20Serra%201500%20Cotia%20SP">Abrir no mapa</a>
+        <h3>Casa Colonial Festas &amp; Eventos</h3>
+        <div class="time" style="font-size:28px">Após a cerimônia</div>
+        <p>R. Ovídio Gomes Monteiro, 2020, Alvorada, Manaus (AM), 69042-110</p>
+        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Colonial%20Festas%20%26%20Eventos%2C%20R.%20Ov%C3%ADdio%20Gomes%20Monteiro%2C%202020%20-%20Alvorada%2C%20Manaus%20-%20AM%2C%2069042-110">Como chegar</a>
       </article>
     </div>
     <div class="prog">
-      <div><h3 style="font-size:34px;margin-bottom:8px">Programação</h3><p class="note">Local, endereço e horários são de exemplo até vocês me passarem os definitivos.</p></div>
+      <div><h3 style="font-size:34px;margin-bottom:8px">Programação</h3><p class="note">Os horários da festa serão confirmados em breve.</p></div>
       <dl class="sched">
-        <dt>15h30</dt><dd><b>Chegada dos convidados</b><span>Recepção no jardim</span></dd>
-        <dt>16h00</dt><dd><b>Cerimônia</b><span>Cerca de 40 minutos, na capela</span></dd>
-        <dt>17h00</dt><dd><b>Coquetel e fotos</b><span>No gramado, ao pôr do sol</span></dd>
-        <dt>18h30</dt><dd><b>Jantar</b><span>Servido no salão</span></dd>
-        <dt>20h00</dt><dd><b>Festa</b><span>Pista aberta até as 2h</span></dd>
+        <dt>17h30</dt><dd><b>Chegada dos convidados</b><span>Na igreja, com 30 minutos de antecedência</span></dd>
+        <dt>18h00</dt><dd><b>Cerimônia</b><span>Igreja Universal, Manaus</span></dd>
+        <dt>Depois</dt><dd><b>Recepção e festa</b><span>Casa Colonial Festas &amp; Eventos, no bairro Alvorada</span></dd>
       </dl>
     </div>
   </div>
@@ -326,9 +323,9 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
     <div class="orn"><i></i><b></b><i></i></div>
     <h2>Informações úteis</h2>
     <div class="info">
-      <div><h3>Traje</h3><p>Esporte fino. Parte da celebração é no gramado: saltos grossos ou sapatilhas são mais confortáveis.</p></div>
+      <div><h3>Traje</h3><p>Esporte fino. Venha elegante e confortável para celebrar com a gente até o fim da festa.</p></div>
       <div><h3>Cores do dia</h3><p>Nossa paleta é terracota e bege. Pedimos só que evitem o branco, reservado para a noiva.</p></div>
-      <div><h3>Hospedagem</h3><p>Para quem vem de longe, vamos indicar pousadas próximas ao local com desconto para convidados.</p></div>
+      <div><h3>Hospedagem</h3><p>Para quem vem de fora de Manaus, vamos indicar opções de hotel próximas à festa.</p></div>
       <div><h3>Crianças</h3><p>São muito bem-vindas! Informe quantas vêm na confirmação de presença.</p></div>
     </div>
   </div>
@@ -362,7 +359,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
 const WA = "559281509623";
 const KEY = "presente.cibeleedavide@exemplo.com";
 const HOLDER = "Titular: Cibele (exemplo) · Banco Exemplo";
-const WEDDING = new Date(2027, 8, 25, 16, 0);
+const WEDDING = new Date(Date.UTC(2027, 8, 25, 22, 0)); /* 18h em Manaus (UTC-4) */
 const gifts = [
   {c:"Lua de mel", n:"Jantar à luz de velas", d:"Uma noite especial no primeiro restaurante da viagem.", v:250},
   {c:"Lua de mel", n:"Passeio de barco", d:"Um dia entre ilhas, com parada para mergulho.", v:380},
