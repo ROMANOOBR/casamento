@@ -340,7 +340,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
         <div><label for="r-criancas">Crianças</label>
           <select id="r-criancas"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
       </div>
-      <div>
+      <div id="r-restw">
         <label for="r-rest">Restrição alimentar (opcional)</label>
         <input id="r-rest" placeholder="Ex.: vegetariano, sem glúten">
       </div>
@@ -472,7 +472,7 @@ $("d-copy").addEventListener("click", e => copy(KEY, e.currentTarget, "Copiar"))
 
 /* rsvp */
 const form = $("rsvp");
-const sync = () => { $("r-qtd").style.display = form.vai.value === "sim" ? "" : "none"; };
+const sync = () => { const v = form.vai.value === "sim" ? "" : "none"; $("r-qtd").style.display = v; $("r-restw").style.display = v; };
 form.querySelectorAll("input[name=vai]").forEach(r => r.addEventListener("change", sync));
 form.addEventListener("submit", e => {
   e.preventDefault();
