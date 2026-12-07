@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cibele & Davide</title>
-<meta name="claude:search" content="Site de casamento de uma página com monograma, contagem regressiva, calendário save the date, local da cerimônia e da festa, programação, lista de presentes em cotas via PIX e confirmação de presença enviada pelo WhatsApp. Estilo moderno e rústico em terracota e bege, com flores em aquarela e bordas curvas. Também chamado de site dos noivos ou wedding site.">
+<meta name="claude:search" content="Site de casamento de uma página com monograma, contagem regressiva, calendário save the date, fotos do casal em molduras em arco, local da cerimônia e da festa, programação, lista de presentes em cotas via PIX e confirmação de presença enviada pelo WhatsApp. Estilo moderno e rústico em terracota e bege, com flores em aquarela e bordas curvas. Também chamado de site dos noivos ou wedding site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -96,6 +96,25 @@ nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--terra) 10%,tr
 .cal p{text-align:center;font:italic 19px "Cormorant Garamond",serif;margin:16px 0 0;color:var(--soft)}
 .quote{font:italic 400 clamp(22px,2.6vw,28px)/1.4 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:18px}
 
+/* fotos */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.duo .txt{text-align:center}
+.verse{font:italic 400 clamp(22px,2.4vw,27px)/1.45 "Cormorant Garamond",serif;color:var(--ink);margin:6px 0 10px}
+.ref{font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.24em;color:var(--terra);margin-bottom:18px}
+figure.arch{position:relative;margin:34px 0 0;padding:12px;background:var(--paper);border-radius:999px 999px 8px 8px;box-shadow:0 26px 50px -28px rgba(70,35,15,.45)}
+figure.arch::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--terra) 55%,transparent);border-radius:999px 999px 5px 5px;pointer-events:none;z-index:2}
+figure.arch::after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.7);border-radius:999px 999px 2px 2px;pointer-events:none;z-index:2}
+figure.arch .ph{display:block;width:100%;aspect-ratio:3/4.3;object-fit:cover;border-radius:999px 999px 3px 3px}
+figure.arch .badge{position:absolute;z-index:3;left:50%;top:-30px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:var(--paper);border:1px solid color-mix(in srgb,var(--terra) 55%,transparent);display:grid;place-items:center}
+figure.arch .badge img{width:30px}
+figure.arch .fc{position:absolute;z-index:3;width:40%;bottom:40px;pointer-events:none}
+figure.arch.a .fc{left:-38px;transform:scaleX(-1)}
+figure.arch.b .fc{right:-38px}
+figure.arch.b{margin-top:110px}
+figure.arch figcaption{text-align:center;font:italic 400 21px "Cormorant Garamond",serif;color:var(--soft);padding:14px 0 4px}
+@media(max-width:860px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .txt{grid-column:1/-1;order:-1}figure.arch.b{margin-top:34px}}
+@media(max-width:520px){.duo{grid-template-columns:minmax(0,1fr)}figure.arch{width:min(100%,330px);margin-inline:auto}figure.arch .fc{width:36%}figure.arch.a .fc{left:-18px}figure.arch.b .fc{right:-18px}}
+
 /* local */
 .tinted{background:var(--tint)}
 .places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 48px;text-align:left}
@@ -165,7 +184,7 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
 @media(max-width:780px){
  nav .side{display:none}
  nav .in{display:flex;justify-content:space-between}
- .mlinks{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}
+ .mlinks{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}.mlinks a{flex:none;padding:15px 9px}
  .std,.rsvp{grid-template-columns:minmax(0,1fr)}
  .hero .fl{width:150px}.hero .fl.br{bottom:60px}
  .rsvp .side-img{display:none}}
@@ -176,10 +195,10 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
 <body>
 <nav aria-label="Seções">
   <div class="in">
-    <div class="side"><a href="#data">Save the date</a><a href="#local">Local</a><a href="#presentes">Presentes</a></div>
+    <div class="side"><a href="#data">Save the date</a><a href="#nos">Nós dois</a><a href="#local">Local</a></div>
     <a class="logo" href="#inicio" aria-label="Início"><img src="img/logo-terracota.png" alt="Monograma C e D"></a>
-    <div class="side"><a href="#confirmar">Confirmar presença</a><a href="#informacoes">Informações</a></div>
-    <div class="mlinks"><a href="#data">Data</a><a href="#local">Local</a><a href="#presentes">Presentes</a><a href="#confirmar">Confirmar</a><a href="#informacoes">Infos</a></div>
+    <div class="side"><a href="#presentes">Presentes</a><a href="#confirmar">Confirmar presença</a><a href="#informacoes">Informações</a></div>
+    <div class="mlinks"><a href="#data">Data</a><a href="#nos">Nós</a><a href="#local">Local</a><a href="#presentes">Presentes</a><a href="#confirmar">Confirmar</a><a href="#informacoes">Infos</a></div>
   </div>
 </nav>
 
@@ -221,6 +240,30 @@ dialog::backdrop{background:rgba(45,22,12,.6)}
       <div class="days" id="days"></div>
       <p>sábado, 25 de setembro de 2027</p>
     </div>
+  </div>
+</section>
+
+<section class="band" id="nos">
+  <div class="wrap duo">
+    <figure class="arch a">
+      <span class="badge"><img src="img/logo-terracota.png" alt=""></span>
+      <img class="ph" src="img/foto-aliancas.jpg" alt="Cibele e Davide mostrando a aliança de noivado, com um buquê de rosas vermelhas" style="object-position:50% 40%" loading="lazy">
+      <img class="fc" src="img/flores.png" alt="">
+      <figcaption>O noivado</figcaption>
+    </figure>
+    <div class="txt">
+      <div class="orn"><i></i><b></b><i></i></div>
+      <h2>Nós dois</h2>
+      <p class="verse">&ldquo;Não é bom que o homem esteja só; far-lhe-ei uma ajudadora idônea para ele.&rdquo;</p>
+      <p class="ref">Gênesis 2:18</p>
+      <p class="lede">Deus uniu os nossos caminhos, e agora caminhamos juntos até o altar. Queremos viver esse dia com quem faz parte da nossa história.</p>
+    </div>
+    <figure class="arch b">
+      <span class="badge"><img src="img/logo-terracota.png" alt=""></span>
+      <img class="ph" src="img/foto-teatro.jpg" alt="Cibele e Davide sorrindo um para o outro em frente a um prédio histórico rosa" style="object-position:47% 45%" loading="lazy">
+      <img class="fc" src="img/flores.png" alt="">
+      <figcaption>Caminhando juntos</figcaption>
+    </figure>
   </div>
 </section>
 
