@@ -271,6 +271,24 @@ html.js #intro{display:grid;position:fixed;inset:0;z-index:100;place-items:cente
 body:not(.opened) .hero .mono,body:not(.opened) .names,body:not(.opened) .date{animation-play-state:paused}
 @media(max-width:1060px){nav .side{display:none}nav .in{display:flex;justify-content:space-between}.mlinks{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}}
 .inside>div{opacity:0;transition:opacity .6s ease .4s}#intro.open .inside>div{opacity:1}
+/* names written as a stroke, then inked in */
+.sig{display:block;width:100%;height:auto;overflow:visible}
+.hero-sig{max-width:min(900px,100%);margin:0 auto}
+.hero-sig text{font:400 100px Cinzel,Georgia,serif;letter-spacing:4px}
+.hero-sig .amp{font:italic 400 92px "Cormorant Garamond",serif}
+.intro-sig text{font:400 110px "Pinyon Script",cursive}
+.sig text,.sig tspan{fill:transparent;stroke:var(--ink);stroke-width:1.3px;stroke-dasharray:700;stroke-dashoffset:700;stroke-linejoin:round}
+.sig .amp,.intro-sig text{stroke:var(--terra)}
+body.opened .hero-sig text,body.opened .hero-sig tspan{animation:write 2.8s cubic-bezier(.45,.1,.3,1) .35s forwards,inkD 1s ease 2.4s forwards}
+body.opened .hero-sig .amp{animation:write 2.8s cubic-bezier(.45,.1,.3,1) .35s forwards,inkT 1s ease 2.4s forwards}
+html.js .intro-sig text{animation:write 2.6s cubic-bezier(.45,.1,.3,1) .5s forwards,inkT 1s ease 2.3s forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes inkD{to{fill:var(--ink);stroke-width:.4px}}
+@keyframes inkT{to{fill:var(--terra);stroke-width:.4px}}
+html:not(.js) .sig text,html:not(.js) .sig tspan{fill:var(--ink);stroke-dashoffset:0}
+html:not(.js) .sig .amp{fill:var(--terra)}
+@media(prefers-reduced-motion:reduce){.sig text,.sig tspan{animation:none!important;stroke-dashoffset:0;fill:var(--ink)}.sig .amp,.intro-sig text{fill:var(--terra)!important}}
+.names{white-space:normal}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -283,7 +301,7 @@ body:not(.opened) .hero .mono,body:not(.opened) .names,body:not(.opened) .date{a
     <div class="door l"></div>
     <div class="door r"></div>
     <div class="front">
-      <div class="nm">Cibele &amp; Davide</div>
+      <div class="nm"><svg class="sig intro-sig" viewBox="0 -90 1000 120" role="img" aria-label="Cibele &amp; Davide"><text x="500" y="0" text-anchor="middle">Cibele &amp; Davide</text></svg></div>
       <div class="dt">25 · setembro · 2027</div>
       <div class="hint">Clique no selo para abrir</div>
     </div>
@@ -330,7 +348,7 @@ body:not(.opened) .hero .mono,body:not(.opened) .names,body:not(.opened) .date{a
   <img class="fl br" src="img/flores.png" alt="">
   <div class="wrap">
     <img class="mono" src="img/logo-terracota.png" alt="Monograma de Cibele e Davide">
-    <h1 class="names">Cibele <span>&amp;</span> Davide</h1>
+    <h1 class="names"><svg class="sig hero-sig" viewBox="0 -100 1000 130" role="img" aria-label="Cibele &amp; Davide"><text x="500" y="0" text-anchor="middle">Cibele <tspan class="amp">&amp;</tspan> Davide</text></svg></h1>
     <div class="date">25 de setembro de 2027</div>
     <div class="where">Sábado, às 18h · Manaus</div>
     <div class="count" aria-live="polite">
@@ -625,6 +643,16 @@ form.addEventListener("submit", e => {
   $("r-out").scrollIntoView({behavior:"smooth", block:"nearest"});
 });
 $("r-copy").addEventListener("click", e => copy($("r-txt").textContent, e.currentTarget, "Copiar mensagem"));
+}
+</script>
+<script>
+{
+  const fit = () => document.querySelectorAll("svg.sig").forEach(s => {
+    try { const b = s.querySelector("text").getBBox(); if (b.width) s.setAttribute("viewBox", `${(b.x-8).toFixed(1)} ${(b.y-8).toFixed(1)} ${(b.width+16).toFixed(1)} ${(b.height+16).toFixed(1)}`); } catch (e) {}
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener("load", fit);
 }
 </script>
 </body>
